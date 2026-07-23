@@ -14,7 +14,7 @@ A desktop application built with C# and Windows Forms for managing inventory, cu
 - Microsoft SQL Server (Express or standard)
 
 ## Setup Instructions
-1. **Database Setup**: Open SQL Server Management Studio (SSMS) and execute the `script.sql` file located in the root directory. This will generate the required `ShopManagementDB` database and tables.
+1. **Database Setup**: Open SQL Server Management Studio (SSMS) and execute the `script.sql` file located in the root directory. This will generate the required `ShopManagementDB` database, tables, and sample data.
 2. **Configuration**: Update the connection string in `ProjectV2/DataAccess.cs` to point to your local SQL Server instance. (Currently, it is set to a local machine instance and needs to be updated).
 3. **Build**: Run `dotnet build` from the project root.
 
@@ -24,8 +24,16 @@ To run the app from the terminal:
 dotnet run --project ProjectV2\ProjectV2.csproj
 ```
 
-## Features and Roles
-The system has three primary roles:
-- **Admin**: Has full access to the system, including user management.
-- **Stock Manager**: Can manage inventory, monitor low stock, and handle product details.
-- **Staff**: Can manage the cart, generate invoices, and handle customer additions/edits.
+## Demo Login Credentials
+Once the database is imported using `script.sql`, you can use any of the following pre-configured credentials to log in:
+
+| Role | User ID | Password | Name |
+| :--- | :--- | :--- | :--- |
+| **Admin** | `1001` | `1234` | Mr. Admin |
+| **Stock Manager** | `1002` | `1234` | Mr. Stock |
+| **Staff** | `1006` | `1234` | Sadib |
+
+## Features & Role Capabilities
+- **Admin**: Has full system access including user management and sales tracking.
+- **Stock Manager**: Can manage product catalog, update prices, manage stock quantities, and view low stock alerts.
+- **Staff**: Handles customer carts, processes checkout, and generates invoices.
